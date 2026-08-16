@@ -1,0 +1,44 @@
+name: Build PinjolPlugin
+
+# Jalan otomatis tiap push/PR ke branch main, atau bisa dipicu manual dari tab "Actions"
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Build dengan Maven
+        run: mvn -B clean package --file pom.xml
+
+      - name: Upload hasil build (.jar)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PinjolPlugin-jar
+          path: target/PinjolPlugin.jar
+          if-no-files-found: error
+
+      # Kalau kamu push tag versi (contoh: git tag v1.0.0 && git push --tags),
+      # jar-nya otomatis dilampirkan ke halaman "Releases" di GitHub
+      - name: Buat GitHub Release (khusus saat push tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/PinjolPlugin.jar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

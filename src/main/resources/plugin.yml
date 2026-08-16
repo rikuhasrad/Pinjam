@@ -1,0 +1,24 @@
+name: PinjolPlugin
+version: '1.0.0'
+main: com.pinjol.PinjolPlugin
+api-version: '26.2'
+author: Kamu
+depend: [Vault]
+softdepend: [Essentials]
+description: Plugin pinjaman online (pinjol) untuk economy EssentialsX. Telat bayar bisa kena denda, sita barang, atau penjara.
+
+commands:
+  pinjol:
+    description: Ajukan pinjaman, bayar hutang, atau buka menu pinjol
+    usage: /pinjol [jumlah] [hari] | /pinjol bayar <jumlah> | /pinjol info | /pinjol edit (admin)
+  pinjoladmin:
+    description: Perintah admin untuk mengelola sistem pinjol
+    usage: /pinjoladmin <bebaskan|setpenjara|reload> [player]
+
+permissions:
+  pinjol.use:
+    description: Izin untuk memakai /pinjol
+    default: true
+  pinjol.admin:
+    description: Izin untuk memakai /pinjoladmin
+    default: op
